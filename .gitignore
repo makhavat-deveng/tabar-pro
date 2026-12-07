@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.env
+Dir_Str.txt
+Dir_StrF.txt
+00_ETABS/
+Sources/
+3s
+cd
+E2K_Sample_File.e2k

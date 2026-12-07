@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "table_id": "dimensions",
+  "title": "Synthetic dimensional data for loader tests",
+  "domain": "shared",
+  "reference_id": "synthetic",
+  "reference_document": "Synthetic fixture",
+  "edition": "1",
+  "data_version": "1",
+  "verification_status": "synthetic",
+  "source_document": "TaBar Pro loader test fixture",
+  "source_location": "dimensions.csv",
+  "applicability": "Automated testing only",
+  "notes": "Contains invented values for testing the loader.",
+  "missing_value": "",
+  "lookup": "exact",
+  "key_columns": ["label", "series"],
+  "columns": {
+    "label": {"type": "text", "required": true},
+    "series": {"type": "integer", "required": true, "quantity_kind": "dimensionless"},
+    "offset": {"type": "decimal", "required": false, "quantity_kind": "length", "unit": "mm"},
+    "note": {"type": "text", "required": false}
+  }
+}

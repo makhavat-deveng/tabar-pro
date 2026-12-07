@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabar-pro"
+version = "0.0.0"
+description = "TaBar Pro engineering model identification and project inputs"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5,<7"]
+
+[project.scripts]
+tabar-pro = "tabar_pro.interfaces.gui.main:main"
+
+[tool.setuptools]
+# Explicit discovery excludes the numbered source directories as import aliases.
+packages = [
+    "tabar_pro",
+    "tabar_pro.units",
+    "tabar_pro.project_inputs",
+    "tabar_pro.model_identification",
+    "tabar_pro.access_results",
+    "tabar_pro.standard_2800",
+    "tabar_pro.loading_code",
+    "tabar_pro.concrete_code",
+    "tabar_pro.steel_code",
+    "tabar_pro.reference_tables",
+    "tabar_pro.application",
+    "tabar_pro.interfaces",
+    "tabar_pro.interfaces.gui",
+    "tabar_pro.reporting",
+]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"tabar_pro.units" = "src/tabar_pro/01_units"
+"tabar_pro.project_inputs" = "src/tabar_pro/02_project_inputs"
+"tabar_pro.model_identification" = "src/tabar_pro/03_model_identification"
+"tabar_pro.access_results" = "src/tabar_pro/04_access_results"
+"tabar_pro.standard_2800" = "src/tabar_pro/06_standard_2800"
+"tabar_pro.loading_code" = "src/tabar_pro/05_loading_code"
+"tabar_pro.concrete_code" = "src/tabar_pro/07_concrete_code"
+"tabar_pro.steel_code" = "src/tabar_pro/08_steel_code"
+"tabar_pro.reference_tables" = "src/tabar_pro/09_reference_tables"
+
+[tool.setuptools.package-data]
+# Include edition-specific reference tables and their companion metadata in distributions.
+"tabar_pro.standard_2800" = ["data/*/*/*.csv", "data/*/*/*.meta.json"]
+"tabar_pro.loading_code" = ["data/*/*/*.csv", "data/*/*/*.meta.json"]
+"tabar_pro.concrete_code" = ["data/*/*/*.csv", "data/*/*/*.meta.json"]
+"tabar_pro.steel_code" = ["data/*/*/*.csv", "data/*/*/*.meta.json"]
+"tabar_pro.reference_tables" = ["data/*/*/*.csv", "data/*/*/*.meta.json"]
+
+[tool.pyright]
+# Resolve public imports through the selected interpreter's installed package tree.
+# An explicit environment keeps the source-only src directory out of extra paths.
+executionEnvironments = [{ root = ".", extraPaths = [] }]

@@ -1,0 +1,5 @@
+label,series,offset,note
+zero,1,0,Valid zero
+unavailable,1,,
+nominal,1,3600.0000000000000,Example with source precision
+nominal,3,7200,UTF-8 example café
