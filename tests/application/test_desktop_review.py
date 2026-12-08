@@ -28,7 +28,7 @@ from collections.abc import Iterator
 import pytest
 
 # Run desktop tests when the optional Qt runtime is installed.
-pytest.importorskip("PySide6.QtWidgets")
+pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
 # Import the actual desktop actions after checking the optional dependency.
 from tabar_pro.interfaces.gui.main import QApplication, QFileDialog, MainWindow, QMessageBox
