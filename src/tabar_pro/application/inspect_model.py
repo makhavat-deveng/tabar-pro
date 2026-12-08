@@ -46,7 +46,7 @@ from tabar_pro.project_inputs import (
 )
 
 # Reuse the existing E2K result type without creating a second model.
-IdentifiedModel = import_module("tabar_pro.model_identification.02_model_data").IdentifiedModel
+IdentifiedModel = import_module("tabar_pro.model_identification.model_data").IdentifiedModel
 
 # Define the input payload type retained by the comparison.
 T = TypeVar("T")

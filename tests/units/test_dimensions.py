@@ -31,7 +31,7 @@ from importlib import import_module
 import pytest
 
 # Load the numbered module without changing the package's public interface.
-dimensions = import_module("tabar_pro.units.01_dimensions")
+dimensions = import_module("tabar_pro.units.dimensions")
 
 
 # ============================================================

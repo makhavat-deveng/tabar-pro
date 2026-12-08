@@ -15,6 +15,13 @@ Purpose: Display identified ETABS data in a desktop review workspace.
    A Qt workspace and optional CSV table exports.
 """
 
+# Fail clearly when the optional GUI dependency is missing.
+try:
+    import PySide6  # noqa: F401
+except ModuleNotFoundError as _err:
+    raise SystemExit("Install GUI deps: pip install 'tabar-pro[gui]'") from _err
+
+
 # Import CSV and file handling.
 import csv
 from pathlib import Path
