@@ -39,6 +39,10 @@ packages = [
     "tabar_pro.codes.common",
     "tabar_pro.codes",
     "tabar_pro.reporting",
+    "tabar_pro.reporting.builders",
+    "tabar_pro.review.rules.model_integrity",
+    "tabar_pro.review.rules",
+    "tabar_pro.application.use_cases",
 ]
 
 [tool.setuptools.package-dir]
