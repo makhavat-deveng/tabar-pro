@@ -6,13 +6,13 @@ Project: Pirak Engineering Software
 Purpose: Provide the headless command-line interface.
 
 1. The script:
-   Runs E2K model identification from the command line without requiring a GUI.
+   Runs E2K model identification and the core review workflow without requiring a GUI.
 
 2. Input:
    An E2K file path and optional output flags.
 
 3. Output:
-   Text or JSON identification summary.
+   Text or JSON identification and review summaries.
 """
 
 import argparse
@@ -21,6 +21,7 @@ from pathlib import Path
 
 from tabar_pro import __version__
 from tabar_pro.application.inspect_model import inspect_project_model
+from tabar_pro.application.use_cases.run_review import run_full_review
 from tabar_pro.project_inputs import ProjectInputs, SourceFiles
 
 EXIT_OK = 0
@@ -32,52 +33,63 @@ def build_parser() -> argparse.ArgumentParser:
     """Create the command-line argument parser."""
     parser = argparse.ArgumentParser(
         prog="tabar-pro",
-        description="Identify an ETABS E2K model. No code check is performed.",
+        description="Identify and review an ETABS E2K model. Code provisions are not yet evaluated.",
     )
     parser.add_argument("--version", action="version", version=f"TaBar Pro {__version__}")
 
     subcommands = parser.add_subparsers(dest="command", required=True)
+
     identify = subcommands.add_parser("identify", help="Identify an E2K file.")
     identify.add_argument("e2k_path", type=Path)
     identify.add_argument("--json", action="store_true", dest="as_json")
     identify.add_argument("--diagnostics", action="store_true")
+
+    review = subcommands.add_parser("review", help="Run the core review workflow for an E2K file.")
+    review.add_argument("e2k_path", type=Path)
+    review.add_argument("--json", action="store_true", dest="as_json")
+
     return parser
 
 
-# === main ===
-def main(argv: list[str] | None = None) -> int:
-    """Run the CLI and return exit status."""
-    parser = build_parser()
-    args = parser.parse_args(argv)
+# === _project_from_path ===
+def _project_from_path(path: Path) -> ProjectInputs:
+    """Create minimal project inputs from an E2K path."""
+    return ProjectInputs(
+        name=path.stem or "model",
+        sources=SourceFiles(e2k_path=path),
+    )
 
-    if args.command != "identify":
-        parser.error(f"Unknown command: {args.command}")
-        return EXIT_ERROR
 
+# === _identified_model_summary ===
+def _identified_model_summary(model: object) -> dict[str, object]:
+    """Collect a stable identification summary."""
+    metadata = getattr(model, "metadata", None)
+    return {
+        "model_name": getattr(metadata, "model_name", None),
+        "stories": len(getattr(model, "stories", ())),
+        "materials": len(getattr(model, "materials", ())),
+        "load_patterns": len(getattr(model, "load_patterns", ())),
+        "load_cases": len(getattr(model, "load_cases", ())),
+        "load_combinations": len(getattr(model, "load_combinations", ())),
+        "diagnostics": len(getattr(model, "diagnostics", ())),
+    }
+
+
+# === run_identify_command ===
+def run_identify_command(args: argparse.Namespace) -> int:
+    """Run identification and print a summary."""
     source = args.e2k_path.expanduser().absolute()
     if not source.is_file():
         print(f"Error: file not found: {source}")
         return EXIT_ERROR
 
     try:
-        result = inspect_project_model(
-            ProjectInputs(
-                name=source.stem or "model",
-                sources=SourceFiles(e2k_path=source),
-            )
-        )
+        result = inspect_project_model(_project_from_path(source))
     except (OSError, ValueError) as error:
         print(f"Error: {error}")
         return EXIT_ERROR
 
-    model = result.model
-    meta = getattr(model, "metadata", None)
-    summary = {
-        "model_name": getattr(meta, "model_name", None),
-        "stories": len(getattr(model, "stories", ())),
-        "materials": len(getattr(model, "materials", ())),
-        "diagnostics": len(getattr(model, "diagnostics", ())),
-    }
+    summary = _identified_model_summary(result.model)
 
     if args.as_json:
         print(json.dumps(summary, indent=2, ensure_ascii=False))
@@ -87,10 +99,60 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {key}: {value}")
 
     if args.diagnostics:
-        for issue in getattr(model, "diagnostics", ()):
+        for issue in getattr(result.model, "diagnostics", ()):
             print(f"  [{issue.code}] {issue.message}")
 
     return EXIT_OK
+
+
+# === run_review_command ===
+def run_review_command(args: argparse.Namespace) -> int:
+    """Run the core review workflow and print a summary."""
+    source = args.e2k_path.expanduser().absolute()
+    if not source.is_file():
+        print(f"Error: file not found: {source}")
+        return EXIT_ERROR
+
+    try:
+        result = run_full_review(_project_from_path(source))
+    except (OSError, ValueError) as error:
+        print(f"Error: {error}")
+        return EXIT_ERROR
+
+    summary = {
+        "session_id": result.review_session.session_id,
+        "model_identified": True,
+        "model_checksum": result.review_session.model_checksum,
+        "findings_count": len(result.findings),
+        "warnings_count": len(result.review_session.warnings),
+        "report_ready": result.report is not None,
+    }
+
+    if args.as_json:
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return EXIT_OK
+
+    print(f"Review session: {summary['session_id']}")
+    print(f"Findings: {summary['findings_count']}")
+    print(f"Warnings: {summary['warnings_count']}")
+    print(f"Report ready: {summary['report_ready']}")
+    print("Note: code provisions are not evaluated in Phase 2A.")
+    return EXIT_OK
+
+
+# === main ===
+def main(argv: list[str] | None = None) -> int:
+    """Run the CLI and return exit status."""
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "identify":
+        return run_identify_command(args)
+    if args.command == "review":
+        return run_review_command(args)
+
+    parser.error(f"Unknown command: {args.command}")
+    return EXIT_ERROR
 
 
 if __name__ == "__main__":
