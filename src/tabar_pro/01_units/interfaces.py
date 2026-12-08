@@ -19,9 +19,9 @@ Purpose: Expose a small engineering units interface.
 from importlib import import_module
 
 # Expose the shared implementations without duplicating conversion logic.
-Quantity = import_module('.04_quantity', __package__).Quantity
-convert = import_module('.03_conversion', __package__).convert
+Quantity = import_module('.quantity', __package__).Quantity
+convert = import_module('.conversion', __package__).convert
 # Expose normalization for an expected engineering quantity kind.
-normalize = import_module('.03_conversion', __package__).normalize
-get_unit = import_module('.02_registry', __package__).get_unit
-UnknownUnitError = import_module('.02_registry', __package__).UnknownUnitError
+normalize = import_module('.conversion', __package__).normalize
+get_unit = import_module('.registry', __package__).get_unit
+UnknownUnitError = import_module('.registry', __package__).UnknownUnitError

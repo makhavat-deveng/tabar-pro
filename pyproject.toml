@@ -13,7 +13,10 @@ gui = ["PySide6>=6.5,<7"]
 dev = ["pytest>=8"]
 
 [project.scripts]
-tabar-pro = "tabar_pro.interfaces.gui.main:main"
+tabar-pro = "tabar_pro.interfaces.cli:main"
+
+[project.gui-scripts]
+tabar-pro-gui = "tabar_pro.interfaces.gui.main:main"
 
 [tool.setuptools]
 # Explicit discovery excludes the numbered source directories as import aliases.
@@ -31,6 +34,10 @@ packages = [
     "tabar_pro.application",
     "tabar_pro.interfaces",
     "tabar_pro.interfaces.gui",
+    "tabar_pro.ai",
+    "tabar_pro.review",
+    "tabar_pro.codes.common",
+    "tabar_pro.codes",
     "tabar_pro.reporting",
 ]
 
@@ -58,3 +65,8 @@ packages = [
 # Resolve public imports through the selected interpreter's installed package tree.
 # An explicit environment keeps the source-only src directory out of extra paths.
 executionEnvironments = [{ root = ".", extraPaths = [] }]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

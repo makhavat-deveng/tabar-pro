@@ -19,7 +19,7 @@ Purpose: Provide the public engineering units interface.
 from importlib import import_module
 
 # Publish the supported unit interfaces.
-_interfaces = import_module('.05_interfaces', __name__)
+_interfaces = import_module('.interfaces', __name__)
 Quantity = _interfaces.Quantity
 convert = _interfaces.convert
 # Publish canonical normalization for identified quantities.

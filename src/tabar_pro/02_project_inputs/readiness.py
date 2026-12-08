@@ -28,7 +28,7 @@ from importlib import import_module
 from pathlib import Path
 
 # Load the input model without importing ETABS or Access readers.
-_inputs = import_module(".01_models", __package__)
+_inputs = import_module(".models", __package__)
 
 
 # ============================================================

@@ -74,12 +74,12 @@ def test_reordered_packages_integrate() -> None:
 
     # Confirm the application uses the same model type as the canonical E2K module.
     result = inspect_project_model(project)
-    model_data = import_module("tabar_pro.model_identification.02_model_data")
+    model_data = import_module("tabar_pro.model_identification.model_data")
     assert type(result.model) is model_data.IdentifiedModel
     assert len(result.model.frame_placements) == 3
 
     # Confirm the conversion layer and public API share the registry exception.
-    registry = import_module("tabar_pro.units.02_registry")
+    registry = import_module("tabar_pro.units.registry")
     assert UnknownUnitError is registry.UnknownUnitError
     with pytest.raises(UnknownUnitError):
         convert(1, "unknown", "m")

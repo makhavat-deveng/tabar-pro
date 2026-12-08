@@ -21,7 +21,7 @@ from importlib import import_module
 from math import isfinite
 
 # Load the authoritative unit definitions.
-_registry = import_module('.02_registry', __package__)
+_registry = import_module('.registry', __package__)
 
 # Associate explicit engineering quantity kinds with canonical SI symbols.
 _CANONICAL_UNITS = {

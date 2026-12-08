@@ -19,8 +19,8 @@ Purpose: Identify case definitions and linear static applied load patterns.
 from importlib import import_module
 
 # Load source readers and identification data structures.
-_reader = import_module(".01_e2k_reader", __package__)
-_data = import_module(".02_model_data", __package__)
+_reader = import_module(".e2k_reader", __package__)
+_data = import_module(".model_data", __package__)
 
 # Match case definitions and observed linear static load pattern records.
 SECTION = "LOAD CASES"

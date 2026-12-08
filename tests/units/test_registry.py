@@ -28,8 +28,8 @@ import pytest
 from tabar_pro.units import UnknownUnitError, convert, get_unit
 
 # Load numbered modules to test the definition validation interface.
-registry = import_module("tabar_pro.units.02_registry")
-dimensions = import_module("tabar_pro.units.01_dimensions")
+registry = import_module("tabar_pro.units.registry")
+dimensions = import_module("tabar_pro.units.dimensions")
 
 
 # ============================================================

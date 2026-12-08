@@ -19,7 +19,7 @@ Purpose: Expose the supported E2K reader.
 from importlib import import_module
 
 # Expose the reader through the package interface.
-read_e2k = import_module('.01_e2k_reader', __name__).read_e2k
+read_e2k = import_module('.e2k_reader', __name__).read_e2k
 
 # Expose the structured workflow alongside the metadata-only reader.
-identify_model = import_module(".18_identify_model", __name__).identify_model
+identify_model = import_module(".identify_model", __name__).identify_model

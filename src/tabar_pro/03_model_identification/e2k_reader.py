@@ -29,7 +29,7 @@ from pathlib import Path
 import re
 
 # Load the shared source record and diagnostic types.
-_data = import_module(".02_model_data", __package__)
+_data = import_module(".model_data", __package__)
 
 # The observed terminal section bounds a single exported model.
 END_SECTION = "END OF MODEL FILE"
@@ -158,7 +158,7 @@ def match_records(
 def read_e2k(path: str | Path) -> _data.ModelInfo:
     """Read byte-preserving Latin-1 text and validate observed declarations."""
     # Load the metadata module and retain the strict metadata-only interface.
-    info = import_module(".03_model_info", __package__)
+    info = import_module(".model_info", __package__)
     return info.extract_model_info(read_source(path))
 
 

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from importlib import import_module
 
 # Load the shared conversion implementation.
-_conversion = import_module('.03_conversion', __package__)
+_conversion = import_module('.conversion', __package__)
 
 
 # ============================================================

@@ -19,8 +19,8 @@ Purpose: Identify magnitudes and targets of observed distributed gravity loads.
 from importlib import import_module
 
 # Load source readers and identification data structures.
-_reader = import_module(".01_e2k_reader", __package__)
-_data = import_module(".02_model_data", __package__)
+_reader = import_module(".e2k_reader", __package__)
+_data = import_module(".model_data", __package__)
 
 # Uniform force forms use a per-length or per-area magnitude, respectively.
 FRAME_SECTION = "FRAME OBJECT LOADS"

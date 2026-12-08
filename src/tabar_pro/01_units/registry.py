@@ -32,7 +32,7 @@ from math import isfinite, pi
 from types import MappingProxyType
 
 # Load the numbered dimensions module within the units package.
-_dimensions = import_module(".01_dimensions", __package__)
+_dimensions = import_module(".dimensions", __package__)
 
 
 # ============================================================

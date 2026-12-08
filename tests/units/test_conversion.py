@@ -15,8 +15,8 @@ from importlib import import_module
 import pytest
 
 # Load the registry and conversion modules.
-registry = import_module('tabar_pro.units.02_registry')
-conversion = import_module('tabar_pro.units.03_conversion')
+registry = import_module('tabar_pro.units.registry')
+conversion = import_module('tabar_pro.units.conversion')
 
 
 # ============================================================

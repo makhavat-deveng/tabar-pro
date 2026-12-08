@@ -26,7 +26,7 @@ import re
 from tabar_pro.units import get_unit
 
 # Load the shared immutable model representation.
-_data = import_module(".02_model_data", __package__)
+_data = import_module(".model_data", __package__)
 ModelInfo = _data.ModelInfo
 
 # Map only the tokens observed in the supplied ETABS export.
@@ -158,7 +158,7 @@ def identify_metadata(
 def extract_model_info(lines: list[str]) -> ModelInfo:
     """Return metadata or raise the first declaration error."""
     # Load the shared section scanner at call time to avoid a module cycle.
-    reader = import_module(".01_e2k_reader", __package__)
+    reader = import_module(".e2k_reader", __package__)
 
     # Preserve the reader's ValueError interface for declaration failures.
     # Extra content beyond the terminal section makes the input ambiguous.

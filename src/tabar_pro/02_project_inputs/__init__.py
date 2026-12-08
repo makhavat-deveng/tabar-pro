@@ -19,7 +19,7 @@ Purpose: Expose project inputs and check readiness.
 from importlib import import_module
 
 # Expose the public input model types.
-_models = import_module(".01_models", __name__)
+_models = import_module(".models", __name__)
 BuildingGeometry = _models.BuildingGeometry
 LateralSystem = _models.LateralSystem
 Length = _models.Length
@@ -42,7 +42,7 @@ Standard = _models.Standard
 StandardSelection = _models.StandardSelection
 
 # Expose source lookup and structured readiness types.
-_readiness = import_module(".02_readiness", __name__)
+_readiness = import_module(".readiness", __name__)
 assess_readiness = _readiness.assess_readiness
 CheckReadiness = _readiness.CheckReadiness
 CheckRequirements = _readiness.CheckRequirements
